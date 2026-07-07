@@ -1,0 +1,12 @@
+{
+  "host": "imap.gmail.com",
+  "port": 993,
+  "secure": true,
+  "user": "you@gmail.com",
+  "mailbox": "Clip to Vault",
+  "pollSeconds": 120,
+  "archiveAfterClip": false,
+  "seenFile": ".tapes/email/seen.json",
+  "libraryDir": "/absolute/path/to/Vault/Library",
+  "passwordEnv": "COMMONPLACE_EMAIL_PASSWORD"
+}

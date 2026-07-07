@@ -1,0 +1,30 @@
+# systemd user unit for the Commonplace email ingest daemon (Linux).
+#
+# INTEGRATION NOTE: mirror whatever the engine daemon uses on Linux; this is the
+# standalone template for the tracer slice. Replace the placeholder paths.
+#
+# Install:
+#   cp deploy/commonplace-email.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now commonplace-email
+#
+# The app password belongs in an EnvironmentFile with 0600 perms, NOT in the
+# vault and NOT inline here.
+
+[Unit]
+Description=Commonplace email ingest daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/ABSOLUTE/PATH/TO/packages/email
+Environment=COMMONPLACE_EMAIL_CONFIG=/ABSOLUTE/PATH/TO/email.config.json
+Environment=COMMONPLACE_LIBRARY_DIR=/ABSOLUTE/PATH/TO/Vault/Library
+EnvironmentFile=%h/.config/commonplace/email.env
+ExecStart=/usr/bin/node /ABSOLUTE/PATH/TO/packages/email/dist/cli.js
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=default.target

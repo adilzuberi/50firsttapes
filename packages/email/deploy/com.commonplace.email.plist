@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  launchd agent for the Commonplace email ingest daemon (macOS).
+
+  INTEGRATION NOTE: the Commonplace engine already ships a launchd agent for its
+  folder watcher. Prefer folding this into that supervisor over installing a
+  second bespoke agent — this template exists so the arm can run standalone
+  during the tracer slice. Replace the placeholder paths and the app password
+  reference before loading.
+
+  Install:
+    cp deploy/com.commonplace.email.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.commonplace.email.plist
+  The app password should be sourced from the Keychain, not hardcoded here.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.commonplace.email</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/local/bin/node</string>
+    <string>/ABSOLUTE/PATH/TO/packages/email/dist/cli.js</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/ABSOLUTE/PATH/TO/packages/email</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>COMMONPLACE_EMAIL_CONFIG</key>
+    <string>/ABSOLUTE/PATH/TO/email.config.json</string>
+    <key>COMMONPLACE_LIBRARY_DIR</key>
+    <string>/ABSOLUTE/PATH/TO/Vault/Library</string>
+    <!-- Do NOT inline the app password. Load it via a wrapper that reads the
+         Keychain, e.g. security find-generic-password -s commonplace-email -w -->
+    <key>COMMONPLACE_EMAIL_PASSWORD</key>
+    <string>SET_VIA_KEYCHAIN_WRAPPER</string>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+
+  <key>StandardOutPath</key>
+  <string>/ABSOLUTE/PATH/TO/logs/email-ingest.log</string>
+  <key>StandardErrorPath</key>
+  <string>/ABSOLUTE/PATH/TO/logs/email-ingest.err.log</string>
+</dict>
+</plist>
