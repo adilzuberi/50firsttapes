@@ -20,5 +20,7 @@ jobs:
         run: pnpm --filter @50firsttapes/core test
       - name: mcp tests
         run: pnpm --filter @50firsttapes/mcp test
+      - name: recall tests
+        run: pnpm --filter @50firsttapes/recall test
       - name: lint the sample bundle with tapes
         run: node packages/cli/dist/index.js lint examples/sample-bundle
